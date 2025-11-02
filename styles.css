@@ -1,0 +1,606 @@
+/* ========================================
+   🎨 PLANET GENERATOR 3D - STYLES
+   ======================================== */
+
+/* Reset i podstawy */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Tło gwiezdne */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* ========================================
+   LAYOUT GŁÓWNY
+   ======================================== */
+
+.main-container {
+    display: grid;
+    grid-template-columns: minmax(300px, 350px) 1fr minmax(300px, 350px);
+    height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsywność */
+@media (max-width: 1400px) {
+    .main-container {
+        grid-template-columns: 280px 1fr 280px;
+    }
+    
+    .panel {
+        font-size: 0.9em;
+        padding: 15px !important;
+    }
+}
+
+@media (max-width: 1200px) {
+    .main-container {
+        grid-template-columns: 250px 1fr 250px;
+    }
+    
+    .panel {
+        font-size: 0.85em;
+        padding: 10px !important;
+    }
+}
+
+/* ========================================
+   PANELE BOCZNE
+   ======================================== */
+
+.panel {
+    background: rgba(10, 14, 39, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    overflow-y: auto;
+    padding: 20px;
+    max-height: 100vh;
+}
+
+.panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.panel::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.panel::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.5);
+    border-radius: 3px;
+}
+
+/* ========================================
+   WIDOK CENTRALNY
+   ======================================== */
+
+.center-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+}
+
+#planetCanvas {
+    cursor: grab;
+    max-width: 100%;
+    height: auto;
+}
+
+#planetCanvas:active {
+    cursor: grabbing;
+}
+
+.planet-name {
+    position: absolute;
+    top: 20px;
+    font-size: clamp(1.5em, 3vw, 2.5em);
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+}
+
+/* ========================================
+   KONTROLKI
+   ======================================== */
+
+.control-group {
+    margin-bottom: 15px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.control-group h3 {
+    margin-bottom: 12px;
+    color: #667eea;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.slider-container {
+    margin-bottom: 10px;
+}
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 0.8em;
+    color: #a0a0a0;
+}
+
+.slider-value {
+    color: #667eea;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.5);
+}
+
+/* ========================================
+   PRZYCISKI
+   ======================================== */
+
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+button {
+    padding: 10px 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.5);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ========================================
+   ZAKŁADKI (TABS)
+   ======================================== */
+
+.tabs-container {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.8em;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ========================================
+   KARTY INFORMACYJNE
+   ======================================== */
+
+.info-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.info-card h4 {
+    color: #667eea;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.8em;
+}
+
+.stat-label {
+    color: #888;
+}
+
+.stat-value {
+    color: #fff;
+    font-weight: bold;
+}
+
+/* ========================================
+   KARTY CYWILIZACJI
+   ======================================== */
+
+.civilization-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    transition: all 0.3s;
+    font-size: 0.85em;
+}
+
+.civilization-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(3px);
+}
+
+.civ-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.civ-name {
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.civ-tech {
+    font-size: 0.75em;
+    padding: 2px 6px;
+    background: rgba(102, 126, 234, 0.2);
+    border-radius: 10px;
+}
+
+/* ========================================
+   KONTROLKI WIDOKU
+   ======================================== */
+
+.view-controls {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    gap: 8px;
+    background: rgba(10, 14, 39, 0.95);
+    padding: 10px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    max-width: 90%;
+    justify-content: center;
+}
+
+.view-btn {
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.view-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.view-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    font-weight: bold;
+}
+
+/* ========================================
+   ZASOBY I PRODUKCJA
+   ======================================== */
+
+.resource-bar {
+    height: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.resource-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s;
+}
+
+.economy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.economy-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 0.8em;
+}
+
+.economy-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.production-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 3px;
+    margin-bottom: 5px;
+}
+
+.production-rate {
+    font-size: 0.75em;
+    color: #4caf50;
+}
+
+/* ========================================
+   FLOTA I WOJSKO
+   ======================================== */
+
+.fleet-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8em;
+}
+
+.fleet-status {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75em;
+}
+
+.fleet-status.idle {
+    background: rgba(100, 100, 100, 0.3);
+}
+
+.fleet-status.traveling {
+    background: rgba(102, 126, 234, 0.3);
+}
+
+.fleet-status.colonizing {
+    background: rgba(76, 175, 80, 0.3);
+}
+
+.fleet-status.combat {
+    background: rgba(255, 68, 68, 0.3);
+}
+
+/* ========================================
+   WOJNY I SOJUSZE
+   ======================================== */
+
+.war-card {
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.war-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.war-status {
+    font-size: 0.8em;
+    padding: 2px 8px;
+    background: rgba(255, 68, 68, 0.3);
+    border-radius: 10px;
+}
+
+.alliance-card {
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.war-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: 5px;
+    animation: pulse 1s infinite;
+}
+
+.war-indicator.war {
+    background: #ff4444;
+}
+
+.war-indicator.peace {
+    background: #44ff44;
+}
+
+.war-indicator.neutral {
+    background: #ffaa44;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ========================================
+   RYNEK
+   ======================================== */
+
+.market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.market-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 5px;
+    border-radius: 3px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.market-item:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: scale(1.05);
+}
+
+.market-price {
+    font-size: 0.7em;
+    color: #ffd700;
+}
+
+/* ========================================
+   LOADING
+   ======================================== */
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(102, 126, 234, 0.3);
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   DZIENNIK BITEW
+   ======================================== */
+
+.battle-log {
+    background: rgba(255, 68, 68, 0.05);
+    border: 1px solid rgba(255, 68, 68, 0.2);
+    border-radius: 5px;
+    padding: 8px;
+    margin-top: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.75em;
+}
+
+.battle-entry {
+    padding: 3px;
+    margin-bottom: 3px;
+    border-left: 2px solid #ff4444;
+    padding-left: 8px;
+}

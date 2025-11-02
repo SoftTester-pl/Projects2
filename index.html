@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Generator Planet 3D - Advanced Modular Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    
+    <div class="main-container">
+        <!-- Lewy panel - kontrole i systemy -->
+        <div class="panel">
+            <h2 style="margin-bottom: 15px; font-size: 1.2em;">🎛️ Kontrola Planety</h2>
+            
+            <div class="tabs-container">
+                <div class="tab-btn active" onclick="switchTab('basic')">Podstawy</div>
+                <div class="tab-btn" onclick="switchTab('colony')">Kolonizacja</div>
+                <div class="tab-btn" onclick="switchTab('diplomacy')">Dyplomacja</div>
+                <div class="tab-btn" onclick="switchTab('economy')">Ekonomia</div>
+                <div class="tab-btn" onclick="switchTab('military')">Wojsko</div>
+            </div>
+
+            <!-- Tab: Podstawowe -->
+            <div id="basic-tab" class="tab-content active">
+                <div class="control-group">
+                    <h3>Parametry Fizyczne</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Rozmiar</span>
+                            <span class="slider-value" id="sizeValue">1.0x</span>
+                        </div>
+                        <input type="range" id="planetSize" min="0.3" max="1.4" step="0.1" value="1">
+                    </div>
+                    
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Prędkość obrotu</span>
+                            <span class="slider-value" id="rotationValue">1.0x</span>
+                        </div>
+                        <input type="range" id="rotationSpeed" min="0" max="3" step="0.1" value="1">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Środowisko</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Temperatura</span>
+                            <span class="slider-value" id="tempValue">15°C</span>
+                        </div>
+                        <input type="range" id="temperature" min="-50" max="50" step="1" value="15">
+                    </div>
+                    
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Poziom wody</span>
+                            <span class="slider-value" id="waterValue">70%</span>
+                        </div>
+                        <input type="range" id="waterLevel" min="0" max="100" step="5" value="70">
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Atmosfera</span>
+                            <span class="slider-value" id="atmosValue">1.0 atm</span>
+                        </div>
+                        <input type="range" id="atmosphere" min="0" max="3" step="0.1" value="1">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Cywilizacje</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Liczba cywilizacji</span>
+                            <span class="slider-value" id="civValue">3</span>
+                        </div>
+                        <input type="range" id="civCount" min="0" max="8" step="1" value="3">
+                    </div>
+                    
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Poziom technologii</span>
+                            <span class="slider-value" id="techValue">5</span>
+                        </div>
+                        <input type="range" id="techLevel" min="1" max="10" step="1" value="5">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="generateNewPlanet()">🌍 Generuj</button>
+                    <button onclick="randomizeAll()">🎲 Losuj</button>
+                    <button onclick="exportPlanet()">💾 Eksport</button>
+                    <button onclick="resetView()">🔄 Reset</button>
+                    <button onclick="regenerateTerrain()">🗺️ Losuj teren</button>
+                </div>
+            </div>
+
+            <!-- Tab: Kolonizacja -->
+            <div id="colony-tab" class="tab-content">
+                <div class="control-group">
+                    <h3>🛸 System Kolonizacji</h3>
+                    <button class="full-width" onclick="buildColonyShip()" id="buildShipBtn">
+                        🚀 Zbuduj statek ($1000)
+                    </button>
+                    
+                    <div style="margin-top: 10px;">
+                        <h4 style="color: #667eea; margin-bottom: 8px;">Flota:</h4>
+                        <div id="fleetList"></div>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <h4 style="color: #667eea; margin-bottom: 8px;">Stacje orbitalne:</h4>
+                        <div id="stationsList"></div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Cele kolonizacji</h3>
+                    <div id="colonizationTargets"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Dyplomacja -->
+            <div id="diplomacy-tab" class="tab-content">
+                <div class="control-group">
+                    <h3>⚔️ Aktywne konflikty</h3>
+                    <div id="activeWars"></div>
+                </div>
+
+                <div class="control-group">
+                    <h3>🤝 Sojusze</h3>
+                    <div id="activeAlliances"></div>
+                </div>
+
+                <div class="control-group">
+                    <h3>📊 Relacje dyplomatyczne</h3>
+                    <div id="diplomaticRelations"></div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Akcje dyplomatyczne</h3>
+                    <select id="targetCiv" style="width: 100%; padding: 5px; margin-bottom: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 3px;">
+                        <option value="">Wybierz cywilizację</option>
+                    </select>
+                    <button class="full-width" onclick="proposePeaceTreaty()">
+                        ☮️ Zaproponuj pokój
+                    </button>
+                    <button class="full-width" onclick="formAlliance()">
+                        🤝 Zaproponuj sojusz
+                    </button>
+                    <button class="full-width" onclick="declareWar()">
+                        ⚔️ Wypowiedz wojnę
+                    </button>
+                    <button class="full-width" onclick="sendGift()">
+                        🎁 Wyślij dar (500 ¢)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab: Ekonomia -->
+            <div id="economy-tab" class="tab-content">
+                <div class="control-group">
+                    <h3>💰 Stan konta</h3>
+                    <div class="economy-grid">
+                        <div class="economy-item">
+                            <div>💵 Kredyty</div>
+                            <div class="economy-value" id="credits">0</div>
+                        </div>
+                        <div class="economy-item">
+                            <div>⚡ Energia</div>
+                            <div class="economy-value" id="energy">0</div>
+                        </div>
+                        <div class="economy-item">
+                            <div>🏗️ Minerały</div>
+                            <div class="economy-value" id="minerals">0</div>
+                        </div>
+                        <div class="economy-item">
+                            <div>🧬 Badania</div>
+                            <div class="economy-value" id="research">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>🏭 Produkcja</h3>
+                    <div id="productionRates"></div>
+                </div>
+
+                <div class="control-group">
+                    <h3>📈 Giełda surowców</h3>
+                    <div id="marketPrices"></div>
+                    <div class="market-grid" id="marketActions"></div>
+                </div>
+
+                <div class="control-group">
+                    <h3>🚢 Szlaki handlowe</h3>
+                    <div id="tradeRoutes"></div>
+                    <button class="full-width" onclick="establishTradeRoute()">
+                        📦 Ustanów nowy szlak (1000 ¢)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab: Wojsko -->
+            <div id="military-tab" class="tab-content">
+                <div class="control-group">
+                    <h3>⚔️ Siły zbrojne</h3>
+                    <div id="militaryForces"></div>
+                    <button class="full-width" onclick="buildWarship()">
+                        🚁 Zbuduj okręt wojenny (2000 ¢)
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <h3>🎯 Operacje wojskowe</h3>
+                    <div id="militaryOperations"></div>
+                </div>
+
+                <div class="control-group">
+                    <h3>📜 Dziennik bitew</h3>
+                    <div class="battle-log" id="battleLog"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Środkowy panel - wizualizacja 3D -->
+        <div class="center-view">
+            <div class="planet-name" id="planetName">Generowanie...</div>
+            <canvas id="planetCanvas" width="600" height="600"></canvas>
+            
+            <div class="view-controls">
+                <button class="view-btn active" onclick="setView('terrain')">🏔️ Teren</button>
+                <button class="view-btn" onclick="setView('political')">🗺️ Polityczna</button>
+                <button class="view-btn" onclick="setView('climate')">🌡️ Klimat</button>
+                <button class="view-btn" onclick="setView('resources')">💎 Zasoby</button>
+                <button class="view-btn" onclick="setView('trade')">🚢 Handel</button>
+                <button class="view-btn" onclick="setView('military')">⚔️ Wojskowa</button>
+                <button class="view-btn" onclick="setView('colonies')">🛸 Kolonie</button>
+            </div>
+        </div>
+
+        <!-- Prawy panel - informacje i wydarzenia -->
+        <div class="panel">
+            <h2 style="margin-bottom: 15px; font-size: 1.2em;">📊 Dane i Wydarzenia</h2>
+            
+            <div class="info-card">
+                <h4>Statystyki planety</h4>
+                <div class="stat-row">
+                    <span class="stat-label">Typ:</span>
+                    <span class="stat-value" id="planetType">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Populacja:</span>
+                    <span class="stat-value" id="totalPop">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Rozwój:</span>
+                    <span class="stat-value" id="development">-</span>
+                </div>
+                <div class="resource-bar">
+                    <div class="resource-fill" id="devBar" style="width: 50%"></div>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Stan wojny:</span>
+                    <span class="stat-value" id="warStatus">Pokój</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Bilans handlowy:</span>
+                    <span class="stat-value" id="tradeBalance">0 ¢/turę</span>
+                </div>
+            </div>
+
+            <h3 style="margin: 15px 0 10px; color: #667eea; font-size: 1em;">Aktywne cywilizacje</h3>
+            <div id="civilizationsList"></div>
+
+            <h3 style="margin: 15px 0 10px; color: #667eea; font-size: 1em;">📜 Kronika wydarzeń</h3>
+            <div id="eventLog" style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px;"></div>
+
+            <button class="full-width" onclick="toggleSimulation()" id="simBtn" style="margin-top: 15px;">
+                ▶️ Rozpocznij symulację
+            </button>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div>Generowanie planety...</div>
+        </div>
+    </div>
+
+    <!-- Ładowanie modułu głównego -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
